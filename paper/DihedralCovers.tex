@@ -1,0 +1,290 @@
+\input{common}
+\newcommand{\shorttitle}{Nonabelian cover obstructions}
+\title{Pair observations in generalized dihedral groups and a Ramanujan obstruction over \(K_{3,3}\)}
+\author{Cassandra Gustafson\\Independent researcher}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\status
+\begin{abstract}
+Which short words determine a group-labelled tuple up to simultaneous conjugation? In a generalized dihedral group over an arbitrary abelian group, we show that classes of singles and pairs leave at most two orbits. There are two precisely when a rotation and a difference of reflection parameters both have nonzero double. One triple, chosen from the pair data, then suffices. The ambiguity changes a spectral decision for regular covers of $K_{3,3}$. Among $120$ ambiguous pair signatures of generating tuples in the dihedral group of order eight, exactly $40$ contain a Ramanujan and a non-Ramanujan assignment. We give an explicit pair agreeing on every word of length at most two, with opposite outcomes certified by elementary quadratic forms. Exact enumeration yields $720$ failures among $3{,}360$ connected dihedral assignments, in four orbits under base and deck relabelling. All $1{,}170$ connected assignments for the symmetric group of degree three pass.
+\end{abstract}
+\keywords{nonabelian voltage graphs; Ramanujan covers; character theory; holonomy; class-preserving automorphisms; exact enumeration}
+\msc{05C50, 05C22, 20C15, 20D45}
+\section{Introduction}
+An edge label can be observed through its conjugacy class. A sequence of based loops provides additional classes by multiplying the corresponding labels. We ask how far these observations determine a tuple and whether unresolved choices can change a spectral inequality. Word length here counts letters in the fundamental cycles after fixing a tree. It is different from edge length in the base graph.
+
+The spectral decomposition of lifts is standard \cite{ackm,dfps}. Character methods for gain graphs address related spectral comparisons \cite{cd}. For the groups of orders six and eight considered below, trace invariants already suggest that observations through length three should suffice. Indeed, the separating invariants of Kaygorodov, Lopatin and Popov \cite[Theorem~1.1]{klp} for simultaneous conjugation of $2\times2$ matrices involve determinants, traces and traces of pairs and triples. Matrix conjugacy and conjugacy inside a finite group are different equivalence relations. We account for that distinction in Section~\ref{sec:full}. Mariani \cite[Section~III.C]{mariani} discusses the residual class-preserving ambiguity for group-valued holonomies.
+
+Our main result determines the entire pair fibre for every generalized dihedral group, including the case of nontrivial $2$-torsion. It recovers a common orientation inside each of two families of labels. The issue is whether those two orientations must agree. The spectral example in Section~\ref{sec:witness} turns this distinction into an obstruction to deciding the Ramanujan property. We fix a labelled base and specify each equivalence used in counting.
+\section{Normalized covers and irreducible blocks}
+Let $A$ be a finite group and normalize the tree consisting of the first row and column of a $3\times3$ voltage matrix to the identity:
+\[
+ X(x)=\begin{pmatrix}1&1&1\\1&x_1&x_2\\1&x_3&x_4\end{pmatrix}.
+\]
+The lift has undirected edges $(i,h)\sim(j,hX_{ij})$ from left to right with inverse voltages on reverse edges. The fundamental cycles generate the subgroup $\langle x_1,\ldots,x_4\rangle$; hence the lift is connected iff the tuple generates $A$. Once the spanning tree is normalized, gauge transformations preserving all tree labels are precisely common conjugations. We count assignments with the base, edge ordering and group identification fixed.
+
+For an irreducible complex representation $\rho$ use an invariant inner product; write $B_\rho=(\rho(X_{ij}))$ and $C_\rho=(\rho(X_{ij}^{-1}))^T$ in block-index notation, so the latter has block $(j,i)$ equal to $\rho(X_{ij}^{-1})$. Then $C_\rho=B_\rho^*$ in orthonormal coordinates. The Fourier decomposition of the regular representation gives adjacency blocks
+\[
+ T_\rho=\begin{pmatrix}0&B_\rho\\C_\rho&0\end{pmatrix}
+\]
+with multiplicity $\dim\rho$. This follows by decomposing the group translation action on the fibre and applying the same change of basis at every base vertex. The old $K_{3,3}$ spectrum comes from the trivial representation. Each nontrivial block must have absolute eigenvalues at most $2\sqrt2$ for a connected lift to be Ramanujan.
+
+\begin{lemma}[Exact test]\label{lem:test}
+For any representation block above, the Ramanujan test is equivalent to every coefficient of
+\[
+ q_\rho(t)=\det(tI+8I-B_\rho C_\rho)
+\]
+being nonnegative. For an integral representation and its inverse blocks, all these coefficients can be computed exactly.
+\end{lemma}
+\begin{proof}
+The eigenvalues of $B_\rho C_\rho$ are real nonnegative, since it is similar to $B_\rho B_\rho^*$ in unitary coordinates. Its eigenvalues are the squared singular values in unitary coordinates, and $T_\rho$ has both signs of each singular value, with multiplicities. The condition is therefore that the eigenvalues of $8I-B_\rho C_\rho$ are nonnegative. If so the polynomial is a product of factors $t+\lambda$ with $\lambda\ge0$. Conversely nonnegative coefficients and leading coefficient one imply strict positivity at $t>0$, excluding a negative eigenvalue. For integral blocks the characteristic coefficients are integers.
+\end{proof}
+
+For $S_3$ the nontrivial irreducibles are the sign and the two-dimensional standard representation, expressed on the integral basis $e_1-e_3,e_2-e_3$ of the sum-zero subspace. It is not orthonormal; in the computation the reverse block is formed from inverse group elements, not an ordinary transpose. For $D_8=\langle r,s\mid r^4=s^2=1,srs=r^{-1}\rangle$, the three nontrivial characters are $\chi_{a,b}(r^is^j)=(-1)^{ai+bj}$ for $(a,b)\ne(0,0)$; its planar irreducible is
+\[
+ \rho(r)=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ \rho(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+These lists are complete since the squared dimensions sum to the respective group orders.
+\section{Exhaustive spectral classification}
+\begin{theorem}\label{thm:counts}
+The exact counts of normalized assignments and connected admissible covers, without quotienting by simultaneous conjugacy, are:
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Group&Assignments&Connected&Scalar pass&All pass\\\midrule
+$S_3$&1,296&1,170&1,170&1,170\\
+$D_8$&4,096&3,360&3,360&2,640\\\bottomrule
+\end{tabular}
+\end{center}
+All 720 failures in connected $D_8$ assignments pass the scalar sectors.
+\end{theorem}
+\begin{proof}
+The finite computation is specified fully by the following enumeration, with code and exact outputs in the supplement.
+\begin{enumerate}
+\item Iterate all ordered $x\in A^4$, constructing products as permutations for $S_3$ and as $r^is^j$ for $D_8$, where
+\[
+ (i,j)(k,\ell)=(i+(-1)^j k\bmod4,\ j+\ell\bmod2).
+\]
+\item Starting from $1$, close the reached set under right multiplication by each $x_i$ until no new element is obtained. Retain iff its size is $|A|$.
+\item Build the integer representation matrices for every nontrivial irreducible. Form $D_\rho=8I-B_\rho C_\rho$. If $m=3\dim\rho$, let $e_0=1$ and compute
+\[
+ e_j=\frac1j\sum_{i=1}^j(-1)^{i-1}e_{j-i}\tr(D_\rho^i)
+ \quad (1\le j\le m).
+\]
+These exact integers are the coefficients of $q_\rho(t)$ in descending order by Newton's identities.
+\item Increment the scalar-pass count if all one-dimensional coefficient vectors are nonnegative; increment the full-pass count if every vector is nonnegative.
+\end{enumerate}
+All arithmetic used for classification is integral. Matrix order is at most six. Each matrix of the chosen integral representations has absolute row sum at most two, so the block row sums of $B_\rho,C_\rho$ are at most six and that of $D_\rho$ at most 44. Consequently $|\tr(D_\rho^j)|\le6\cdot44^j$ for $j\le6$, safely within signed 64-bit integers. The Newton verifier uses inversion parity, fixed-width integer matrix powers and arbitrary-precision integer sums in the recurrence. An independent implementation directly constructed the full lifted bipartite adjacency and computed singular values for every connected assignment, with matching classifications. The exact test, not the numerical tolerance, establishes the table.
+\end{proof}
+The failure proportion among connected dihedral assignments is $720/3360=3/14\approx21.43\%$. The count does not estimate a failure probability for arbitrary base graphs or group sizes.
+
+\subsection{Relabelling the base and the group}
+\begin{proposition}\label{base}
+Allow arbitrary permutations within the two parts, interchange of the parts, deck-group automorphisms and tree renormalization. There are $10$ connected orbits for $S_3$ and $18$ for $D_8$. In the latter case the complete failing list follows. Encode $r^i s^j$ by $2i+j$ and read the four digits in chord order. The determinant belongs to the shifted two-dimensional representation block.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Representative&Assignments&$q_\rho(0)$\\\midrule
+$0012$&144&$-1024$\\
+$0112$&144&$-512$\\
+$0120$&288&$-256$\\
+$0130$&144&$-1792$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+For each assignment, permute rows and columns in all $36$ ways, with and without replacing $X$ by its inverse transpose (transpose the array and invert each group element). For the resulting array $Y$, apply the tree gauge
+\[
+ Z_{ij}=Y_{11}Y_{i1}^{-1}Y_{ij}Y_{1j}^{-1}.
+\]
+This gives first row and column equal to the identity. Remaining gauge freedom is common conjugation and is included in the deck automorphisms. Apply every automorphism to the four resulting chords and retain the lexicographically least tuple. These operations exhaust the described equivalence because further gauge changes descend after normalization to common conjugations. Base relabelling preserves the lifted spectrum and automorphisms permute irreducibles. Each group has just one irreducible of dimension two.
+
+For an exact finite verification, enumerate permutations of group elements fixing the identity and retain multiplication-preserving ones, giving $6$ and $8$ automorphisms. Count the least tuples by the preceding procedure and compute each block polynomial. The accompanying orbit tables include every representative, size and polynomial. The four displayed sizes sum to $720$. The equivalence here concerns projections with the stated relabellings and can be finer than abstract isomorphism of lifted graphs.
+\end{proof}
+
+\section{Two levels of spectral obstruction}\label{sec:witness}
+\subsection{Individual classes}
+\begin{theorem}\label{thm:witness}
+The normalized $D_8$ matrices
+\[
+ X_+=\begin{pmatrix}1&1&1\\1&1&s\\1&r&r^2s\end{pmatrix},
+ \qquad
+ X_-=\begin{pmatrix}1&1&1\\1&1&s\\1&r&s\end{pmatrix}
+\]
+have identical individual conjugacy-class labels and scalar labels. The former yields a Ramanujan cover and the latter does not.
+\end{theorem}
+\begin{proof}
+Both generate $D_8$ through $r,s$. The only differing coordinate is $r^2s=rsr^{-1}$ versus $s$, which are conjugate and indistinguishable under all one-dimensional characters. The scalar coefficient vectors for both assignments, in the order $(a,b)=(1,0),(0,1),(1,1)$, are $(1,15,64,64)$, $(1,15,64,64)$ and $(1,15,72,112)$. For the planar representation, exact multiplication and the recurrence in Theorem \ref{thm:counts} yield
+\begin{align*}
+ q_+(t)&=t^6+30t^5+357t^4+2132t^3+6628t^2+9920t+5376,\\
+ q_-(t)&=t^6+30t^5+349t^4+1948t^3+5124t^2+4864t-256.
+\end{align*}
+All $q_+$ coefficients are positive. Since $q_-(0)<0$ and its leading coefficient is positive, it has a positive real root $t_0$, so $-t_0$ is a negative eigenvalue of the shifted Gram block. Lemma \ref{lem:test} proves the dichotomy.
+\end{proof}
+The largest nontrivial singular values are approximately 2.6075284195 and 2.8372438334, bracketing $2\sqrt2\approx2.8284271247$. The closed word $x_2x_4^{-1}$ has value $r^2$ in $X_+$ and $1$ in $X_-$, with planar traces $-2$ and $2$. Thus even matching every isolated conjugacy class is not enough; a joint loop observation can separate the lifts.
+\subsection{Agreement on every pair}
+\begin{theorem}[A length-two obstruction]\label{pairwitness}
+The following generating tuples in $D_8$ agree in conjugacy class on every word of length at most two, including inverses and repetitions:
+\[
+ x^-=(1,s,r,rs),\qquad x^+=(1,s,r,r^3s).
+\]
+The cover associated to $x^-$ fails the Ramanujan test and the cover associated to $x^+$ passes. The triple $X_3X_2X_4$ evaluates to $1$ and $r^2$, respectively.
+\end{theorem}
+\begin{proof}
+The entries $r,s$ generate both tuples. The fourth reflections are conjugate. Multiplying them by $s$ on either side gives rotations $r^{\pm1}$, which are conjugate. Multiplying by $r$ or $r^{-1}$ on either side gives even-exponent reflections in the same class. Products with the identity and products of the fourth letter with itself give no further distinction, since reflections are involutions. Direct multiplication gives the stated central triple values.
+
+For a scalar character let $x,y$ be its values on $r,s$. Its block has rows $(1,1,1),(1,1,y),(1,x,xy)$ in both examples. For the three nontrivial sign choices the shifted Gram matrices have diagonal $5$ and absolute off-diagonal row sums at most $4$. They are positive definite. In the planar sector put $B_\pm=B_\rho(x^\pm)$ and $D_\pm=8I-B_\pm B_\pm^T$. The representation matrices above give
+\[
+ D_+=\begin{pmatrix}
+ 5&0&-3&0&-1&0\\
+ 0&5&0&-1&2&-1\\
+ -3&0&5&0&-1&0\\
+ 0&-1&0&5&0&-1\\
+ -1&2&-1&0&5&0\\
+ 0&-1&0&-1&0&5
+ \end{pmatrix},\qquad
+ D_-=\begin{pmatrix}
+ 5&0&-3&0&-1&-2\\
+ 0&5&0&-1&0&-1\\
+ -3&0&5&0&-1&-2\\
+ 0&-1&0&5&2&-1\\
+ -1&0&-1&2&5&0\\
+ -2&-1&-2&-1&0&5
+ \end{pmatrix}.
+\]
+For $D_+$ the same diagonal dominance yields $v^TD_+v\ge\|v\|^2$ by $2|v_iv_j|\le v_i^2+v_j^2$. In contrast, $v=(5,1,5,0,2,4)^T$ gives $v^TD_-v=-3$. The latter implies that the largest squared singular value is at least $8+3/71$, since $\|v\|^2=71$. This proves both decisions using only integer arithmetic. The determinants of $D_+$ and $D_-$ are $5376$ and $-256$, respectively.
+\end{proof}
+
+\section{Reconstructing generalized dihedral tuples}\label{sec:dih}
+Let $L$ be an arbitrary additive abelian group. Write $D(L)=L\rtimes C_2$ with inversion action. Write $R(u)$ for a rotation and $S(a)=R(a)s$ for a reflection. Thus $S(a)S(b)=R(a-b)$ and $sR(u)s=R(-u)$. Take arbitrary index sets $I,J$, possibly empty, and denote a tuple by $(u,a)$ with entries $R(u_i)$ and $S(a_j)$. Individual classes determine the two types of slots. Denote classes by brackets and write $[v]_\pm=\{v,-v\}$.
+
+\begin{theorem}[Pair fibres and one separating triple]\label{fiber}
+The tuples $(u,a)$ and $(w,b)$ agree in class on all words of length at most two if and only if there exist independent signs $\epsilon,\eta\in\{\pm1\}$ and $t\in L$ with
+\[
+ w_i=\epsilon u_i,\qquad b_j=\eta a_j+2t .
+\]
+They are simultaneously conjugate exactly when a common sign works. The pair fibre is the union of the orbits of $(u,a)$ and $(-u,a)$. These orbits are distinct exactly when
+\begin{equation}\label{two}
+ \exists i\in I:\ 2u_i\ne0,\qquad
+ \exists j,k\in J:\ 2(a_j-a_k)\ne0.
+\end{equation}
+For any such indices the single extra class $[R(u_i)S(a_j)S(a_k)]$ separates the orbits. Individual classes and the classes of like-type quotients, one ordering for each distinct pair, suffice for the pair data.
+\end{theorem}
+\begin{proof}
+Conjugation by $R(t)$ fixes rotations and adds $2t$ to reflection parameters. Conjugation by $R(t)s$ negates all rotation parameters and sends $a$ to $-a+2t$. In particular rotation classes are given by sign and reflection classes by reduction modulo $2L$. This proves the common-sign assertion.
+
+We use an elementary observation. Suppose $[v_i]_\pm=[v'_i]_\pm$ and $[v_i-v_h]_\pm=[v'_i-v'_h]_\pm$ for each pair. Then a single sign works for the entire family. Indeed, opposite choices of sign on two entries require $[v_i-v_h]_\pm=[v_i+v_h]_\pm$, which implies $2v_i=0$ or $2v_h=0$. All entries with nonzero double therefore share one sign. Entries with zero double allow either.
+
+Apply this observation to the rotations using singles and quotients. If a reflection is present, fix one with index $k$ and apply the observation to the differences $a_j-a_k$. Their signed values and all pairwise differences are known from reflection products. Thus $b_j=\eta a_j+c$ with $c=b_k-\eta a_k\in2L$ by the individual class at $k$. If there are no reflections take $c=0$. Conversely the independent signs preserve all like-type products up to rotation sign. They preserve mixed products because reflection parameters are read modulo $2L$, where both signs agree. Inversion changes only rotation signs, so the assertion includes inverse letters.
+
+Changing both signs is a simultaneous conjugation. The two possible orbits coincide if all $2u_i=0$. They also coincide if all $2(a_j-a_k)=0$, since then negation of all reflection parameters can be cancelled by the common shift $2a_k$ when a reflection is present. The empty case is immediate. Conversely, if both conditions in \eqref{two} hold, the triple tests
+\[
+ [u_i+a_j-a_k]_\pm\quad\hbox{against}\quad[-u_i+a_j-a_k]_\pm .
+\]
+Equality forces one of the doubles to vanish. The classes are distinct. Finally, the conditions on the indices can themselves be read from the singleton and pair classes, so selecting the extra triple does not presuppose the unknown orientation.
+\end{proof}
+
+\subsection{The finite signature counts}
+For a generating tuple write $[g]$ for its conjugacy class. Define three nested signatures by recording
+\begin{align*}
+ S_1(x)&=([x_i])_{i=1}^4,\\
+ S_2(x)&=(S_1(x),([x_ix_j])_{i<j},([x_ix_j^{-1}])_{i<j}),\\
+ S_3(x)&=(S_2(x),([x_ix_jx_k])_{i,j,k\text{ distinct}}).
+\end{align*}
+The triples are ordered. Each signature is constant on simultaneous conjugacy classes.
+\begin{theorem}\label{thm:words}
+For the generating tuples in Theorem \ref{thm:counts}, the exact signature counts are
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Group&$S_1$&$S_2$&$S_3$&Conjugacy classes of tuples\\\midrule
+$S_3$&61&155&195&195\\
+$D_8$&414&720&840&840\\\bottomrule
+\end{tabular}
+\end{center}
+Both triple signatures separate every simultaneous conjugacy class. Pair signatures leave 40 and 120 ambiguous buckets respectively, each containing precisely two classes.
+\end{theorem}
+\begin{proof}
+Order the group elements lexicographically (permutations, or rotation/reflection exponents). Canonicalize a conjugacy class by the smallest element; canonicalize a tuple by the smallest conjugated tuple under the same ordering. For each generating tuple, compute signatures by group multiplication, and insert its canonical tuple into the set indexed by each signature. Counting keys and bucket sizes gives the table and ambiguity counts; the final maximum bucket size is one for both groups. The exact finite implementation is supplied in the checks directory. Theorem \ref{fiber} independently proves separation by the triples. For the two groups here, the pair partitions are unchanged when all words with inverses of length at most two are included. As an additional check, the simultaneous conjugation action on generating tuples has stabilizer $Z(A)$; therefore the numbers of orbits must be $1170/6=195$ and $3360/4=840$, as obtained.
+\end{proof}
+There is a direct check on the singleton counts. In $S_3$ a tuple must contain a reflection, and a singleton pattern with only one reflection and three identities cannot generate. Every other pattern containing a reflection is realized by a generating tuple, choosing distinct reflections if no nonidentity rotation occurs. This gives $3^4-2^4-4=61$. Among actual assignments the count is $6^4-3^4-3(2^4-1)=1{,}170$ by excluding all rotations and the three reflection subgroups outside the identity tuple.
+
+For $D_8$ generation is equivalent to spanning the quotient by $\langle r^2\rangle$, a binary plane. Two independent images yield either an odd rotation and a reflection or two reflections whose product is an odd rotation. The zero image contains two singleton classes and each other image one class. Subtracting the patterns lying on the three lines and restoring their common intersection gives $5^4-3\cdot3^4+2\cdot2^4=414$. Counting elements gives $8^4-3\cdot4^4+2\cdot2^4=3{,}360$.
+
+Here order three is necessary and sufficient for the stated nested signature family, not for every possible adaptive reconstruction strategy. In the count table the group name $S_3$ denotes the symmetric group; the notation $S_j(x)$ denotes a signature.
+
+\begin{corollary}[Analytic ambiguity counts]\label{count}
+There are exactly $40$ two-orbit pair fibres for $S_3$ and $120$ for $D_8$ among generating four-tuples.
+\end{corollary}
+\begin{proof}
+Identify $S_3=D(C_3)$ and $D_8=D(C_4)$. Condition \eqref{two} requires $h=1$ or $2$ rotation slots. For $C_3$ we need at least one nonzero rotation and reflection parameters not all equal. For $C_4$ we need an odd rotation and reflection parameters of both parities. Each such tuple generates. The numbers of tuples are respectively
+\begin{align*}
+ \sum_{h=1}^2\binom4h(3^h-1)(3^{4-h}-3)&=480,\\
+ \sum_{h=1}^2\binom4h(4^h-2^h)(4^{4-h}-2\cdot2^{4-h})&=960.
+\end{align*}
+A generating tuple has stabilizer equal to the centre, so every ambiguous fibre has $2\cdot6$ or $2\cdot4$ elements. Dividing yields the stated counts. Subtracting the number of mergers from $195$ and $840$ gives $155$ and $720$ pair signatures.
+\end{proof}
+\begin{proposition}[Spectral consequences of ambiguity]\label{split}
+For each two-orbit pair fibre compare the shifted polynomials of the two-dimensional sector. The complete breakdown is
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Group&Same polynomial&Different, both pass&Opposite decisions\\
+\midrule
+$S_3$&10&30&0\\
+$D_8$&20&60&40\\\bottomrule
+\end{tabular}
+\end{center}
+No ambiguous pair has two failing orbits.
+\end{proposition}
+\begin{proof}
+Group the simultaneous-conjugacy representatives by $S_2$. In each nonsingleton fibre take its two representatives and compare the ordered coefficient lists and their nonnegativity from Lemma \ref{lem:test}. The counts above are the resulting exact enumeration. The scalar blocks are fixed by the singles. The supplied assignment and pair tables give each comparison, and the polynomial decision is constant on each orbit of Proposition \ref{base}. The endpoints of Theorem \ref{pairwitness} lie in the respective orbits $0120$ and $0124$.
+\end{proof}
+Thus word length three is necessary in the worst case even for a binary spectral decision on these dihedral covers. The numerical equality between $720$ failing assignments and $720$ pair signatures is incidental. They count different objects.
+
+\section{Complete word observations in a general finite group}\label{sec:full}
+Let $x,y$ be generating $b$-tuples of a finite group $A$ and $\varphi_x,\varphi_y:F_b\to A$ their evaluation maps from the free group. An automorphism $\alpha$ is class preserving if $[\alpha(g)]=[g]$ for all $g$. Denote this group by $\operatorname{Aut}_c(A)$ and its quotient by inner automorphisms by $\operatorname{Out}_c(A)$.
+
+\begin{theorem}\label{thm:aut}
+The observations $[\varphi_x(w)]=[\varphi_y(w)]$ for every word $w\in F_b$ hold iff there exists $\alpha\in\operatorname{Aut}_c(A)$ with $y_i=\alpha(x_i)$. Each full observation fibre consists of exactly $|\operatorname{Out}_c(A)|$ simultaneous conjugacy classes.
+\end{theorem}
+\begin{proof}
+Equality of observations implies equality of kernels because the identity class is a singleton. Both maps are surjective; hence define $\alpha(\varphi_x(w))=\varphi_y(w)$. Equal kernels guarantee well-definedness and an isomorphism, and the observations imply class preservation. Conversely class preservation gives all word observations. Since $x$ generates $A$, an automorphism fixing it is identity. Simultaneous conjugation is exactly the action of inner automorphisms, so the orbit set in the fibre is indexed by the quotient.
+\end{proof}
+The generating hypothesis is required: for nongenerating tuples, equal kernels only give an isomorphism between their generated subgroups. Irreducible characters together separate conjugacy classes by the character-table orthogonality relations. Thus full character holonomy has the same residual ambiguity, whereas full matrix-valued holonomy in a fixed faithful representation distinguishes actual group elements.
+For the two small groups, an alternative explanation of triple sufficiency comes from \cite{klp}. The individual classes determine the planar determinants. Together with the traces of singles, pairs and increasing triples they give a separating set. Hence all simultaneous-conjugation invariant polynomials agree, including traces of every positive word. Inverse letters are positive powers since the group is finite, so all planar word traces agree. Scalar characters already agree by the singles. All irreducible characters together determine every word class. In $S_3$ all automorphisms are inner, and in $D_8$ a class-preserving automorphism must send $r$ to $r^{\pm1}$ and $s$ to $s$ or $r^2s$. These four choices are inner. The preceding theorem finishes the argument. The direct proof in Theorem \ref{fiber} additionally gives the precise pair ambiguity and a choice of one extra observation.
+
+\begin{proposition}[Finite distinguishing bound]
+If two generating tuples have different full word-class observations, then some word of length at most $|A|^2-1$ distinguishes them (inverse letters permitted).
+\end{proposition}
+\begin{proof}
+The paired evaluation map has image $H\le A\times A$, generated by the paired labels. Different observations mean some element of $H$ has components in different conjugacy classes. The Cayley graph of $H$ with paired generators and their inverses is connected; a shortest path from identity to that element has length at most $|H|-1\le|A|^2-1$.
+\end{proof}
+\begin{remark}
+A shorter elementary bound is $2|A|-k(A)$, where $k(A)$ counts conjugacy classes. Take two disjoint copies of $A$ and label the states by conjugacy class. Follow a letter by multiplying on the right by the corresponding tuple entry or inverse in that copy. Initially there are $k(A)$ classes of states. Refine them by the classes of the successors under each letter. After $j$ rounds, states agree precisely on observations through length $j$, by induction. A stable partition never refines again, and a strict refinement increases the number of parts by at least one. Thus two distinguishable identity states split by the displayed bound.
+\end{remark}
+\begin{proposition}[Reference-relative certificate]
+Fix the reference tuple $x$ and a representative word $w_g$ for each $g\in A$, with $w_1$ empty and $|w_g|\le D$, where $D$ is its Cayley diameter. It suffices to compare classes of
+\[
+ w_g,\qquad w_g X_i w_{gx_i}^{-1}\qquad(g\in A,\ 1\le i\le b).
+\]
+These at most $(b+1)|A|$ words have length at most $2D+1$.
+\end{proposition}
+\begin{proof}
+The second words evaluate to identity under $x$, so must do so under $y$. Setting $f(g)=\varphi_y(w_g)$ gives $f(1)=1$ and $f(gx_i)=f(g)y_i$. The inverse relation follows by replacing $g$ with $gx_i^{-1}$. Iterate to obtain $f(gh)=f(g)f(h)$ for every word representing $h$. The map sends $x_i$ to $y_i$ and is surjective since $y$ generates. It is therefore an automorphism of the finite group. The first set of comparisons makes it class preserving, and Theorem \ref{thm:aut} applies.
+\end{proof}
+\section{Tensor-sector completeness}
+The classical Burnside--Brauer theorem (see \cite{isaacs}) says that if a faithful complex representation $V$ has $q$ distinct character values, every irreducible occurs in some $V^{\otimes j}$ with $0\le j<q$. Consequently one may certify the Ramanujan bound by checking the twisted operators on the nontrivial isotypic complements of those tensor powers. Indeed twisted adjacency respects direct sums and unitary intertwiners, so each irreducible occurs among the tested blocks. The converse holds by the same decomposition. Tensoring acts on the edge representations; generally $T_{V\otimes W}\ne T_V\otimes T_W$. This is a completeness criterion, not automatic positivity. Scalar representations and their tensor products only see the abelianization.
+\section{Verification and scope}
+The reconstruction theorem applies to arbitrary abelian parameter groups. The spectral census is confined to two finite groups over the stated base. The formal development checks the orbit and observation equivalences, the concrete short words and the three scalar and two planar form tests. The connection of those forms to the regular representation and the aggregate counts are given by the mathematical arguments and exact computations above.
+
+The independent verifier forms the determinant polynomial by integer permutation expansion. For $S_3$ it uses the orthogonal permutation representation on three letters and divides out the trivial factor $(t-1)(t+8)^2$. This avoids any choice of orthonormal basis in the standard summand. It reproduces the Newton calculation. Full-lift singular values provide a separate numerical comparison. The spectral distinction in Theorem \ref{pairwitness} can be checked by hand from its two displayed matrices.
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{ackm} N. Agarwal, K. Chandrasekaran, A. Kolla and V. Madan, On the expansion of group-based lifts, \emph{SIAM Journal on Discrete Mathematics} 33 (2019), 1338--1373. \href{https://doi.org/10.1137/17M1141047}{doi:10.1137/17M1141047}.
+\bibitem{dfps} C. Dalf\'o, M. A. Fiol, S. Pavl\'ikov\'a and J. \v{S}ir\'a\v{n}, Spectra and eigenspaces of arbitrary lifts of graphs, \emph{Journal of Algebraic Combinatorics} 54 (2021), 651--672. \href{https://doi.org/10.1007/s10801-021-01049-3}{doi:10.1007/s10801-021-01049-3}.
+\bibitem{isaacs} I. M. Isaacs, \emph{Character Theory of Finite Groups}, Academic Press, 1976; Dover reprint, 1994.
+\bibitem{cd} M. Cavaleri and A. Donno, On cospectrality of gain graphs, \emph{Special Matrices} 10 (2022), 343--365. \href{https://doi.org/10.1515/spma-2022-0169}{doi:10.1515/spma-2022-0169}.
+\bibitem{klp} I. Kaygorodov, A. Lopatin and Y. Popov, Separating invariants for $2\times2$ matrices, \emph{Linear Algebra and its Applications} 559 (2018), 114--124. \href{https://doi.org/10.1016/j.laa.2018.08.010}{doi:10.1016/j.laa.2018.08.010}.
+\bibitem{mariani} A. Mariani, Almost gauge-invariant states and the ground state of Yang--Mills theory, \emph{Physical Review D} 109 (2024), 094508. \href{https://arxiv.org/abs/2402.16743}{arXiv:2402.16743}.
+\end{thebibliography}
+\end{document}

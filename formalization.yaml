@@ -1,0 +1,215 @@
+version: v0.4
+project:
+  name: Pair fibres in generalized dihedral groups and a spectral witness for the square group
+  description: For tuples in a generalized dihedral group over any additive abelian group, simultaneous
+    conjugation has a common sign and a common double translation on the reflections. Singleton and
+    pair classes allow independent signs and leave at most two orbits. We characterize when both occur,
+    identify a single distinguishing triple, prove completeness and reduce the necessary pair data
+    to like-type observations. For two explicit square-group tuples the signed words through length
+    two agree in class and a triple differs. Their scalar forms pass the squared bound eight. One
+    planar form has a negative value and the other dominates the squared norm.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  msc2020:
+  - 05C50
+  - 05C22
+  - 20C15
+  - 20D45
+sources:
+- title: Pair observations in generalized dihedral groups and a Ramanujan obstruction over K₃,₃
+  authors:
+  - Cassandra Gustafson
+  type: paper
+  location: paper/DihedralCovers.tex, §§4–5
+  relationship: formalizes
+  note: The accompanying revised manuscript gives the informal proofs, the full context and the references.
+    Only the results in the alignment table are compared.
+- title: Separating invariants for 2 × 2 matrices
+  authors:
+  - I. Kaygorodov
+  - A. Lopatin
+  - Y. Popov
+  type: paper
+  id: https://arxiv.org/abs/1711.06889
+  location: Theorem 1.1
+  relationship: background
+  note: Matrix invariants explain triple sufficiency in the two finite examples. The proof of the
+    general pair fibre is direct group theory.
+- title: Almost gauge-invariant states and the ground state of Yang-Mills theory
+  authors:
+  - A. Mariani
+  type: paper
+  id: https://arxiv.org/abs/2402.16743
+  location: Section III.C
+  relationship: background
+  note: Character observations and class-preserving automorphisms in the all-word setting.
+- title: Spectra and eigenspaces of arbitrary lifts of graphs
+  authors:
+  - C. Dalfó
+  - M. A. Fiol
+  - S. Pavlíková
+  - J. Širáň
+  type: paper
+  id: https://doi.org/10.1007/s10801-021-01049-3
+  relationship: background
+  note: Representation blocks for the lift spectrum. This bridge is explained in the paper.
+status:
+  scope: The general result uses arbitrary index types for rotation and reflection slots. It needs
+    neither finite generation nor a restriction on 2-torsion. Separate finite-coordinate theorems
+    verify the short words and expanded shifted quadratic forms for the explicit D₈ example. The representation-theoretic
+    passage to adjacency spectra, aggregate counts, and general finite-group observations in later
+    sections are outside the Lean comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: DihedralObservation.orbit_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.pair_fiber
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.pairs_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.triple_separates_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.one_triple
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.two_orbits
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.ambiguity_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.triples_complete
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: DihedralObservation.sparse_pairs_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: SquareWitness.words
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: SquareWitness.planar_failure
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: SquareWitness.planar_pass
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: SquareWitness.scalar_pass
+    file: Solution.lean
+    sorry_count: 0
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: Earlier exploratory investigations of numerical diagonalization.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: Codex
+    tool_setup: Lean 4.37.1, Mathlib, Lake, Comparator, con-ron, NanoDa, Python and LaTeX. Proof development,
+      computation and exposition.
+    prompting_notes: Strengthen the graph-cover results, rigorously verify them and prepare a submission.
+  notes: Cassandra Gustafson directed the research through natural-language questions and requested
+    the revisions. OpenAI systems generated arguments, manuscript text, Lean code, tests and comparisons.
+    The earlier exploratory work used ChatGPT. Exact historical model versions are unavailable.
+fidelity:
+  divergences: The general result uses arbitrary index types for rotation and reflection slots. It
+    needs neither finite generation nor a restriction on 2-torsion. Separate finite-coordinate theorems
+    verify the short words and expanded shifted quadratic forms for the explicit D₈ example. The representation-theoretic
+    passage to adjacency spectra, aggregate counts, and general finite-group observations in later
+    sections are outside the Lean comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6)
+  notes: Separate AI-assisted checks covered the mathematics, code and statement alignment. Local
+    builds, axiom audits and Comparator checks on separately exported modules passed. No external
+    human review or hosted Palomar result is claimed. Originality is not established by these checks.
+alignment:
+  statements:
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.orbit_iff
+    module: Solution
+    status: proved
+    note: A common sign and one double translation characterize the orbit.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.pair_fiber
+    module: Solution
+    status: proved
+    note: All tuples with equal pair data lie in exactly the stated union of two candidate orbits.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.pairs_iff
+    module: Solution
+    status: proved
+    note: Independent choices of sign characterize equal pair data.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.triple_separates_iff
+    module: Solution
+    status: proved
+    note: A particular mixed triple separates the candidates exactly when both parameters have nonzero
+      double.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.one_triple
+    module: Solution
+    status: proved
+    note: Once those indices are chosen, pairs and that triple characterize the orbit.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.two_orbits
+    module: Solution
+    status: proved
+    note: The two candidate orbits differ exactly under the two nonvanishing conditions.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.ambiguity_iff
+    module: Solution
+    status: proved
+    note: A nonconjugate tuple with the same pair data exists exactly in the ambiguous case.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.triples_complete
+    module: Solution
+    status: proved
+    note: The pairs and all rotation-reflection-reflection triples with distinct reflection slots
+      suffice.
+  - source: Manuscript, result 5.1
+    lean: DihedralObservation.sparse_pairs_iff
+    module: Solution
+    status: proved
+    note: One orientation of each like-type comparison plus all singleton classes suffices.
+  - source: Manuscript, result 4.2
+    lean: SquareWitness.words
+    module: Solution
+    status: proved
+    note: All single and ordered signed pair classes agree, and the chosen triple takes two nonconjugate
+      values.
+  - source: Manuscript, result 4.2
+    lean: SquareWitness.planar_failure
+    module: Solution
+    status: proved
+    note: The failing planar form takes the value −3 at the given integer vector.
+  - source: Manuscript, result 4.2
+    lean: SquareWitness.planar_pass
+    module: Solution
+    status: proved
+    note: The passing planar form dominates the sum of the six squares over a linearly ordered commutative
+      ring.
+  - source: Manuscript, result 4.2
+    lean: SquareWitness.scalar_pass
+    module: Solution
+    status: proved
+    note: The three common nontrivial scalar forms are nonnegative.

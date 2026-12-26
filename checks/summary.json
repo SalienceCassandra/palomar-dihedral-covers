@@ -1,0 +1,285 @@
+{
+  "S3": {
+    "label_names": [
+      "123",
+      "132",
+      "213",
+      "231",
+      "312",
+      "321"
+    ],
+    "all_assignments": 1296,
+    "connected": 1170,
+    "including_disconnected": {
+      "sparse_pair_signatures": 211,
+      "ambiguous_pair_signatures": 40
+    },
+    "scalar_pass": 1170,
+    "full_pass": 1170,
+    "automorphisms": 6,
+    "inner_automorphisms": 6,
+    "tuple_classes": 195,
+    "signatures": [
+      61,
+      155,
+      155,
+      195,
+      155
+    ],
+    "ambiguous_pair_signatures": 40,
+    "ambiguous_with_different_pass": 0,
+    "ambiguous_with_different_orbit": 30,
+    "total_orbits": 10,
+    "failed_orbit_sizes_and_determinants": {}
+  },
+  "D8": {
+    "label_names": [
+      "1",
+      "s",
+      "r",
+      "rs",
+      "r^2",
+      "r^2s",
+      "r^3",
+      "r^3s"
+    ],
+    "all_assignments": 4096,
+    "connected": 3360,
+    "including_disconnected": {
+      "sparse_pair_signatures": 1096,
+      "ambiguous_pair_signatures": 120
+    },
+    "scalar_pass": 3360,
+    "full_pass": 2640,
+    "automorphisms": 8,
+    "inner_automorphisms": 4,
+    "tuple_classes": 840,
+    "signatures": [
+      414,
+      720,
+      720,
+      840,
+      720
+    ],
+    "ambiguous_pair_signatures": 120,
+    "ambiguous_with_different_pass": 40,
+    "ambiguous_with_different_orbit": 100,
+    "total_orbits": 18,
+    "failed_orbit_sizes_and_determinants": {
+      "0012": [
+        144,
+        -1024
+      ],
+      "0112": [
+        144,
+        -512
+      ],
+      "0120": [
+        288,
+        -256
+      ],
+      "0130": [
+        144,
+        -1792
+      ]
+    },
+    "witnesses": {
+      "manuscript": {
+        "0125": {
+          "labels": [
+            "1",
+            "s",
+            "r",
+            "r^2s"
+          ],
+          "orbit": "0124",
+          "passes": true,
+          "determinant": 5376,
+          "polynomial": [
+            1,
+            30,
+            357,
+            2132,
+            6628,
+            9920,
+            5376
+          ],
+          "sorted_scalar_polynomials": [
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              72,
+              112
+            ]
+          ],
+          "singular_interval_times_1e12": [
+            2607528419482,
+            2607528419483
+          ],
+          "pair_signature": "0121121343121343",
+          "x2_inverse_x4": "r^2",
+          "x2_x3_x4": "r",
+          "x3_x2_x4": "r^3"
+        },
+        "0121": {
+          "labels": [
+            "1",
+            "s",
+            "r",
+            "s"
+          ],
+          "orbit": "0120",
+          "passes": false,
+          "determinant": -256,
+          "polynomial": [
+            1,
+            30,
+            349,
+            1948,
+            5124,
+            4864,
+            -256
+          ],
+          "sorted_scalar_polynomials": [
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              72,
+              112
+            ]
+          ],
+          "singular_interval_times_1e12": [
+            2837243833406,
+            2837243833407
+          ],
+          "pair_signature": "0121121303121303",
+          "x2_inverse_x4": "1",
+          "x2_x3_x4": "r^3",
+          "x3_x2_x4": "r"
+        }
+      },
+      "pair_matched": {
+        "0127": {
+          "labels": [
+            "1",
+            "s",
+            "r",
+            "r^3s"
+          ],
+          "orbit": "0124",
+          "passes": true,
+          "determinant": 5376,
+          "polynomial": [
+            1,
+            30,
+            357,
+            2132,
+            6628,
+            9920,
+            5376
+          ],
+          "sorted_scalar_polynomials": [
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              72,
+              112
+            ]
+          ],
+          "singular_interval_times_1e12": [
+            2607528419482,
+            2607528419483
+          ],
+          "pair_signature": "0123123321123321",
+          "x2_inverse_x4": "r",
+          "x2_x3_x4": "1",
+          "x3_x2_x4": "r^2"
+        },
+        "0123": {
+          "labels": [
+            "1",
+            "s",
+            "r",
+            "rs"
+          ],
+          "orbit": "0120",
+          "passes": false,
+          "determinant": -256,
+          "polynomial": [
+            1,
+            30,
+            349,
+            1948,
+            5124,
+            4864,
+            -256
+          ],
+          "sorted_scalar_polynomials": [
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              64,
+              64
+            ],
+            [
+              1,
+              15,
+              72,
+              112
+            ]
+          ],
+          "singular_interval_times_1e12": [
+            2837243833406,
+            2837243833407
+          ],
+          "pair_signature": "0123123321123321",
+          "x2_inverse_x4": "r^3",
+          "x2_x3_x4": "r^2",
+          "x3_x2_x4": "1"
+        }
+      }
+    }
+  }
+}

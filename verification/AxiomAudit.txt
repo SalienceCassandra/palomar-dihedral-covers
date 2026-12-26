@@ -1,0 +1,14 @@
+import Solution
+#print axioms DihedralObservation.orbit_iff
+#print axioms DihedralObservation.pair_fiber
+#print axioms DihedralObservation.pairs_iff
+#print axioms DihedralObservation.triple_separates_iff
+#print axioms DihedralObservation.one_triple
+#print axioms DihedralObservation.two_orbits
+#print axioms DihedralObservation.ambiguity_iff
+#print axioms DihedralObservation.triples_complete
+#print axioms DihedralObservation.sparse_pairs_iff
+#print axioms SquareWitness.words
+#print axioms SquareWitness.planar_failure
+#print axioms SquareWitness.planar_pass
+#print axioms SquareWitness.scalar_pass

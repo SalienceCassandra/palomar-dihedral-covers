@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DihedralObservation.orbit_iff",
+    "DihedralObservation.pair_fiber",
+    "DihedralObservation.pairs_iff",
+    "DihedralObservation.triple_separates_iff",
+    "DihedralObservation.one_triple",
+    "DihedralObservation.two_orbits",
+    "DihedralObservation.ambiguity_iff",
+    "DihedralObservation.triples_complete",
+    "DihedralObservation.sparse_pairs_iff",
+    "SquareWitness.words",
+    "SquareWitness.planar_failure",
+    "SquareWitness.planar_pass",
+    "SquareWitness.scalar_pass"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
